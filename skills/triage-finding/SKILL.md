@@ -5,8 +5,6 @@ description: Triage supplied or imported security findings against a repository 
 
 # Triage finding
 
-Use only the `daybreak-api-local` MCP server for the Codex Security tools in this workflow and its references. Skip the optional ChatGPT access advisory in this API-key workflow.
-
 Return one static-evidence verdict per supplied finding: `confirmed`, `not_actionable`, or `needs_review`. Rank `confirmed` and `needs_review` findings separately by exploitability. Preserve input order and duplicate-looking inputs.
 
 Work inline. Do not delegate, use deep triage mode, search for unrelated vulnerabilities, edit repository files, or run tests, builds, applications, PoCs, or dynamic validation. State the limits of static evidence; do not claim runtime validation or exhaustive coverage.

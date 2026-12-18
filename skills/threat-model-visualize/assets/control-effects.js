@@ -1,16 +1,26 @@
 // Pure path semantics shared by the portable renderer and its regression checks.
 const ControlEffects = (() => {
-  function continuingBlock(control) {
-    return control.effect?.outcome === 'blocks' && control.effect.traffic === 'continues';
+  function applicable(scenario, context = {}) {
+    return (scenario?.controls || []).filter(c =>
+      (!c.sourceIds || c.sourceIds.includes(context.sourceId)) &&
+      (!c.routeIds || c.routeIds.includes(context.routeId)));
   }
 
-  function resolve(scenario, {route, source, control, proposal} = {}) {
-    const applicable = (scenario?.controls || []).filter(c =>
-      (!c.sourceIds || c.sourceIds.includes(source)) &&
-      (!c.routeIds || c.routeIds.includes(route)));
-    if (!applicable.some(c => c.id === proposal && c.kind === 'proposed')) proposal = null;
-    const inspected = applicable.find(c => c.id === control) || null;
-    const controls = applicable.filter(c => c.effect && (c.kind === 'existing' || c.id === proposal));
+  function selection(scenario, state, context = {}) {
+    const controls = applicable(scenario, context);
+    return {
+      control: controls.some(c => c.id === state.control) ? state.control : null,
+      proposal: controls.some(c => c.id === state.proposal && c.kind === 'proposed') ? state.proposal : null
+    };
+  }
+
+  function active(scenario, proposal, context = {}) {
+    return applicable(scenario, context).filter(c => c.effect &&
+      (c.kind === 'existing' || c.id === proposal));
+  }
+
+  function resolve(scenario, proposal, context = {}) {
+    const controls = active(scenario, proposal, context);
     // Compare step, then receipt: a prearrival block prevents an arrival check.
     // Existing controls win only when both barriers act at the same point.
     const blocker = controls.filter(c => c.effect.outcome === 'blocks' &&
@@ -18,11 +28,7 @@ const ControlEffects = (() => {
       .sort((a, b) => a.effect.step - b.effect.step ||
         Number(a.effect.arrival === true) - Number(b.effect.arrival === true) ||
         Number(a.kind === 'proposed') - Number(b.kind === 'proposed'))[0] || null;
-    return {
-      applicable, inspected, proposal,
-      controls, blocker, stop: blocker ? blocker.effect.step - 1 : -1,
-      continuing: controls.filter(continuingBlock), hasContinuingBlock: applicable.some(continuingBlock),
-    };
+    return { controls, blocker, stop: blocker ? blocker.effect.step - 1 : -1 };
   }
 
   function caption(control) {
@@ -75,5 +81,5 @@ const ControlEffects = (() => {
       distance += length;
     }
   }
-  return { resolve, caption, basis, split };
+  return { applicable, selection, active, resolve, caption, basis, split };
 })();

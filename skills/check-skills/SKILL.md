@@ -5,8 +5,6 @@ description: Review agent skills before installation or use. Use when a user or 
 
 # Check agent skills
 
-Use only the `daybreak-api-local` MCP server for the Codex Security tools in this workflow and its references. Skip the optional ChatGPT access advisory in this API-key workflow.
-
 Give the user a read-only, pre-install security review of the supplied skill. Return the decision and evidence directly in chat. This workflow does not require the Codex Security MCP server or a saved repository scan.
 
 ## Establish the target

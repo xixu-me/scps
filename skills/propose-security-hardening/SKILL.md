@@ -1,11 +1,9 @@
 ---
 name: propose-security-hardening
-description: Develop evidence-backed structural security hardening proposals from disclosures, findings, source code, or scan results. Use for systemic improvements, alternatives beyond individual patches, architectural tradeoffs, or implementation planning. Also use when a top-level scan requests final-report hardening guidance.
+description: Develop evidence-backed structural security hardening proposals from disclosures, findings, source code, or Codex Security scans. Use for systemic improvements, alternatives beyond individual patches, architectural tradeoffs, or implementation planning. Also use when a top-level scan requests final-report hardening guidance.
 ---
 
 # Propose Security Hardening
-
-Use only the `daybreak-api-local` MCP server for the Codex Security tools in this workflow and its references. Skip the optional ChatGPT access advisory in this API-key workflow.
 
 Identify structural changes that address demonstrated security problems, compare meaningful alternatives, and recommend a proportionate next step. A supplied disclosure or source tree is enough to begin; a Codex Security scan is optional.
 
