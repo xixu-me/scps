@@ -6,12 +6,12 @@
     "@react-router/dev": "7.18.5",
     "@shopify/hydrogen": "2026.4.9",
     "@shopify/hydrogen-react": "2026.4.6",
-    "@types/react": "19.3.4",
+    "@types/react": "19.2.14",
     "graphql": "16.13.2",
-    "preact": "11.3.0",
+    "preact": "10.28.4",
     "react-router": "7.18.5",
-    "schema-dts": "2.1.0",
+    "schema-dts": "1.1.5",
     "type-fest": "5.5.0",
-    "typescript": "7.1.2"
+    "typescript": "5.9.3"
   }
 }
